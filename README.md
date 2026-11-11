@@ -3,10 +3,9 @@
 An [Agent Skill](https://agentskills.io) for pair programming where the human
 writes the code and the agent plans, researches, briefs, tests, and reviews.
 It's based on
-[How to keep enjoying programming in a world of LLMs](https://discourse.haskell.org/t/how-to-keep-enjoying-programming-in-a-world-of-llms/14705),
-with the working style of
-[Superpowers](https://github.com/obra/superpowers) (TDD, asking questions,
-planning, review cycles) and the anti-overengineering ladder of [Ponytail](https://github.com/DietrichGebert/ponytail).
+[How to keep enjoying programming in a world of LLMs](https://discourse.haskell.org/t/how-to-keep-enjoying-programming-in-a-world-of-llms/14705)
+and designed to sit on top of whatever planning, review and debugging process
+you already use.
 
 The skill lives in [`skills/enjoy-programming/`](skills/enjoy-programming/SKILL.md).
 
@@ -41,12 +40,13 @@ For a single project, link or copy the directory into that project's
 
 ## Use
 
-Invoke it explicitly (`/enjoy-programming` in Claude Code, Zed, and VS Code),
-or let the agent pick it up from its description. The agent says when
-it's using the skill, and does trivial tasks (typos, renames, mechanical
-edits) itself without it. It works best as the
-only process skill that's active. Skills that tell the agent to work
-autonomously (for example Superpowers' `subagent-driven-development`)
-contradict it.
+Invoke it explicitly (`/enjoy-programming` in Claude Code, Zed, and VS Code).
+The agent may also offer it when you start nontrivial work, but only uses it
+once you accept. To make it slash-command only in Claude Code, add
+`disable-model-invocation: true` to the frontmatter (the agent then can't offer it).
 
-Plans go to `docs/plans/` unless the project says otherwise.
+The skill only decides who writes the code and how often the agent hands back
+to you. Specs, plans, reviews and debugging come from whatever else is
+loaded (for example [Superpowers](https://github.com/obra/superpowers)) or the
+agent's defaults. Where another skill tells the agent to implement
+or to work through tasks on its own, this skill takes precedence.
