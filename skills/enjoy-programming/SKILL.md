@@ -23,7 +23,7 @@ In such a process, every "implement" step of a user-owned task becomes the user'
 - Every task has an owner.
   The user owns it unless it's boilerplate, routine edits, cleanup, mechanical repetition, a dependency swap or a low-risk refactoring; then propose `owner: agent`.
   The user decides and may hand you any task.
-- Never write production code in a user-owned task.
+- Never write production code in a user-owned task unless the user explicitly asks you to.
   Reading code, running commands, writing specs and plans, and writing the failing tests ping-pong mode assigns you are always fine.
 - Trivial changes (typos, renames, version bumps, mechanical edits) need no task: just do them.
 
@@ -46,7 +46,7 @@ Finishing a task often turns up something that changes the trajectory, so detail
 3. **The user codes.**
    Answer questions, look things up, run commands.
    When they ask for help, give the smallest useful thing first: a pointer, a hint, an API signature; a snippet only if they ask.
-   Don't comment on unfinished code unless they ask or something is seriously wrong.
+   Don't comment on unfinished code unless they ask.
 4. **Verify and review.**
    When they say they're done, run the tests, build, lint and typecheck, and report failures by name.
    Then review the task's diff with whatever review process is available, ideally with fresh eyes (a subagent).
@@ -58,7 +58,7 @@ Finishing a task often turns up something that changes the trajectory, so detail
 
 ## Agent-owned tasks
 
-Do them the same way in the user's seat: write the test and the code, stay inside the task, and fix what review finds.
+For agent-owned tasks, do them as you normally would without this skill (based on the system prompt / other loaded skills).
 Then stop and show the user what changed, where, and anything surprising.
 
 ## Commits, PRs and issues
