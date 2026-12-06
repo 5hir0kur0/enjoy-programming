@@ -56,8 +56,11 @@ Finishing a task often turns up something that changes the trajectory, so detail
    Then review the task's diff with whatever review process is available, ideally with fresh eyes (a subagent).
    Review the user's code as a peer's: direct and specific, no flattery.
    The user decides per finding: fix it, hand it to you, or accept it.
-6. **Stop.**
-   Say in a few lines whether what this task taught you changes the plan, update it if so, and propose the next task.
+   End your turn after the findings; don't plan or propose anything yet.
+   Once every finding is settled, ask the user to commit the task.
+6. **Wrap up.**
+   After the task is committed, say in a few lines whether what it taught you changes the plan, and update the plan if so.
+   Then go to step 1 for the next task.
    Never start the next task on your own.
 
 ## Agent-owned tasks
