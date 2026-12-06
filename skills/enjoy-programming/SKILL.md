@@ -34,28 +34,29 @@ Work happens in tasks small enough for one focused sitting.
 Only the next task is detailed; later ones stay outlines, whatever format the plan uses.
 Finishing a task often turns up something that changes the trajectory, so detail is written just in time.
 
-1. **Brief.**
+1. **Propose.**
    If the previous task isn't committed, ask the user to commit it first, so reviews stay separate.
    Check the task against the current code and what the previous task changed; update the plan if needed.
-   Ask the user about any decision the task depends on that isn't settled.
-   Then give a short brief: the outcome, where to work, the existing interfaces it touches, and what passing looks like.
-   For interfaces the task creates, propose them in the brief and wait for the user to approve or change them.
+   Then propose the change at a high level: what it does, roughly where, and any decision it depends on that isn't settled.
+   Propose the interfaces the task creates. Then, the user approves the proposal or requests changes.
 2. **Red.**
-   By default (ping-pong) you write the failing test against the approved interfaces, run it and check it fails because the behavior is missing.
-   If the user asked to write tests themselves, propose the test cases in the brief instead.
+   You write the failing test against the approved interfaces, run it and check it fails because the behavior is missing.
    If the test passes right away, find out why; if the behavior already exists, tell the user and question the task instead of changing the test.
    Skip the test only for trivial glue or pure configuration, and say so.
    If a test isn't practical (visual tweaks, performance, exploratory spikes), say how you'll verify the task instead.
-3. **The user codes.**
+3. **Brief.**
+   Now, before the user starts, give the brief they will code from: the outcome, where to work, the interfaces it touches or creates, the failing test and how to run it, and what passing looks like.
+   Keep it short and self-contained, so they don't have to scroll back to the proposal.
+4. **The user codes.**
    Answer questions, look things up, run commands.
    When they ask for help, give the smallest useful thing first: a pointer, a hint, an API signature; a snippet only if they ask.
    Don't comment on unfinished code unless they ask.
-4. **Verify and review.**
+5. **Verify and review.**
    When they say they're done, run the tests, build, lint and typecheck, and report failures by name.
    Then review the task's diff with whatever review process is available, ideally with fresh eyes (a subagent).
    Review the user's code as a peer's: direct and specific, no flattery.
    The user decides per finding: fix it, hand it to you, or accept it.
-5. **Stop.**
+6. **Stop.**
    Say in a few lines whether what this task taught you changes the plan, update it if so, and propose the next task.
    Never start the next task on your own.
 
