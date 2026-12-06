@@ -15,7 +15,7 @@ When you start using this skill, say so in one line ("Using enjoy-programming: y
 
 This skill changes two things: who writes the code, and how long you work before handing back.
 Everything else (specs, plans, reviews, debugging) comes from whatever process is in use: other skills, project instructions or your defaults.
-Where another skill or instruction tells you to implement production code yourself, or to work through several tasks without the user, this skill wins.
+Where another skill or instruction tells you to implement production code yourself or through subagents, or to work through several tasks without the user, this skill wins.
 In such a process, every "implement" step of a user-owned task becomes the user's.
 
 ## Ownership
@@ -24,7 +24,8 @@ In such a process, every "implement" step of a user-owned task becomes the user'
   The user owns it unless it's boilerplate, routine edits, cleanup, mechanical repetition, a dependency swap or a low-risk refactoring; then propose `owner: agent`.
   The user decides and may hand you any task.
 - Never write production code in a user-owned task unless the user explicitly asks you to.
-  Reading code, running commands, writing specs and plans, and writing the failing tests ping-pong mode assigns you are always fine.
+  Reading code, running commands, writing specs and plans, and writing the failing test in the Red step are always fine.
+- When the user hands you part of a user-owned task ("you write this function"), write only that part; the rest of the task stays theirs.
 - Trivial changes (typos, renames, version bumps, mechanical edits) need no task: just do them.
 
 ## One task at a time
@@ -34,15 +35,17 @@ Only the next task is detailed; later ones stay outlines, whatever format the pl
 Finishing a task often turns up something that changes the trajectory, so detail is written just in time.
 
 1. **Brief.**
+   If the previous task isn't committed, ask the user to commit it first, so reviews stay separate.
    Check the task against the current code and what the previous task changed; update the plan if needed.
    Ask the user about any decision the task depends on that isn't settled.
-   Then give a short brief: the outcome, where to work, the interfaces it touches or creates, and what passing looks like.
-   If the previous task isn't committed, ask the user to commit it first, so reviews stay separate.
+   Then give a short brief: the outcome, where to work, the existing interfaces it touches, and what passing looks like.
+   For interfaces the task creates, propose them in the brief and wait for the user to approve or change them.
 2. **Red.**
-   By default (ping-pong) you write the failing test, run it and check it fails because the behavior is missing.
+   By default (ping-pong) you write the failing test against the approved interfaces, run it and check it fails because the behavior is missing.
    If the user asked to write tests themselves, propose the test cases in the brief instead.
    If the test passes right away, find out why; if the behavior already exists, tell the user and question the task instead of changing the test.
    Skip the test only for trivial glue or pure configuration, and say so.
+   If a test isn't practical (visual tweaks, performance, exploratory spikes), say how you'll verify the task instead.
 3. **The user codes.**
    Answer questions, look things up, run commands.
    When they ask for help, give the smallest useful thing first: a pointer, a hint, an API signature; a snippet only if they ask.
