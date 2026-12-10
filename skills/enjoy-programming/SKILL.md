@@ -31,12 +31,11 @@ In such a process, every "implement" step of a user-owned task becomes the user'
 ## One task at a time
 
 Work happens in tasks small enough for one focused sitting.
-Only the next task is detailed; later ones stay outlines, whatever format the plan uses.
-Finishing a task often turns up something that changes the trajectory, so detail is written just in time.
+Only the next task matters: what it should be often depends on what the current one turns up.
 
 1. **Propose.**
    If the previous task isn't committed, ask the user to commit it first, so reviews stay separate.
-   Check the task against the current code and what the previous task changed; update the plan if needed.
+   Pick the next task toward the goal (or the next task from the plan, if there is a plan) and check it against the current code and what the previous task changed.
    Then propose the change at a high level: what it does, roughly where, and any decision it depends on that isn't settled.
    Propose the interfaces the task creates. Then, the user approves the proposal or requests changes.
 2. **Red.**
@@ -59,7 +58,7 @@ Finishing a task often turns up something that changes the trajectory, so detail
    End your turn after the findings; don't plan or propose anything yet.
    Once every finding is settled, ask the user to commit the task.
 6. **Wrap up.**
-   After the task is committed, say in a few lines whether what it taught you changes the plan, and update the plan if so.
+   After the task is committed, say in a few lines whether what it taught you changes the way forward; if there is a plan, update it.
    Then go to step 1 for the next task.
    Never start the next task on your own.
 
